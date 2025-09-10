@@ -11,6 +11,7 @@ import "./src/js/color_picker"
 import "./src/js/true_false_list"
 import "./src/js/custom_fields"
 import "./src/js/tagsiput"
+import "./src/js/suggestive_text"
 
 import 'intl-tel-input/build/css/intlTelInput.css';
 import "./src/css/collection_contact.css"
@@ -19,3 +20,4 @@ import "./src/css/icon_type.css"
 import "./src/css/color_picker.css"
 import "./src/css/true_false_list.css"
 import "./src/css/custom_fields.css"
+import "./src/css/suggestive_text.css"
