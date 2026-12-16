@@ -2,6 +2,7 @@ import 'moment'
 import 'moment/locale/tr'
 import 'tempusdominus-bootstrap-4';
 import 'tempusdominus-bootstrap-4/build/css/tempusdominus-bootstrap-4.min.css';
+import '../css/datetimepicker.css';
 
 
 (function( $ ) {
@@ -63,7 +64,44 @@ import 'tempusdominus-bootstrap-4/build/css/tempusdominus-bootstrap-4.min.css';
 		if ($input.data('minDate')) options.minDate = moment($input.data('minDate'), dbFormat);
 		if ($input.data('maxDate')) options.maxDate = moment($input.data('maxDate'), dbFormat);
 
+		// Temizle (×) düğmesi: kutunun içinde sağda, yalnız kutu doluyken görünür. Zorunlu,
+		// salt okunur ya da data-temizle="0" kutuda yok. Kutu (gizli değer alanı hemen
+		// önündeyse onunla birlikte) bir kaba alınır; takvim de bu kaba göre yerleşir.
+		var temizlenebilir = !$input.prop('required') && !$input.prop('disabled') && !$input.prop('readonly')
+			&& String($input.data('temizle')) !== '0';
+		var $kap = null;
+		// Kopyalanmış satırda kap ve düğme hazır gelir (olaysız): önce çözülür.
+		if ($input.parent().hasClass('netliva-dt-kap'))
+		{
+			$input.siblings('.netliva-dt-temizle').remove();
+			$input.parent().children().unwrap();
+		}
+		if (temizlenebilir)
+		{
+			var $onceki = $input.prev();
+			var $sarilan = $onceki.length && $onceki.is($hidden) ? $onceki.add($input) : $input;
+			$sarilan.wrapAll('<span class="netliva-dt-kap"></span>');
+			$kap = $input.parent();
+			var enGenis = $input.css('max-width');
+			if (enGenis && enGenis !== 'none') $kap.css('max-width', enGenis);
+			$('<button type="button" class="netliva-dt-temizle" tabindex="-1" title="Temizle" aria-label="Tarihi temizle">&times;</button>')
+				.insertAfter($input)
+				.on('mousedown', function (e) { e.preventDefault(); })
+				.on('click', function () {
+					$input.val('').removeClass('is-invalid');
+					$hidden.val('');
+					$input.datetimepicker('clear');
+					$input.datetimepicker('hide');
+					doluMu();
+				});
+		}
+		var doluMu = function () {
+			if ($kap) $kap.toggleClass('dolu', $.trim($input.val()) !== '');
+		};
+
 		$input.datetimepicker($.extend(true, options, settings || {}));
+		doluMu();
+		$input.on('input change change.datetimepicker', doluMu);
 
 		if (options.widgetParent)
 		{

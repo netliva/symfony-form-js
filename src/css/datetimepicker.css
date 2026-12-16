@@ -1,0 +1,14 @@
+/* Tarih seçici kabı: kutunun içinde sağda temizle (×) düğmesi. */
+.netliva-dt-kap { position: relative; display: block; }
+.netliva-dt-kap > .netliva-dt-temizle {
+	display: none; position: absolute; top: 50%; right: .4rem; transform: translateY(-50%); z-index: 3;
+	border: 0; background: transparent; padding: 0 .3rem; line-height: 1; font-size: 1.25rem;
+	color: #adb5bd; cursor: pointer;
+}
+.netliva-dt-kap > .netliva-dt-temizle:hover,
+.netliva-dt-kap > .netliva-dt-temizle:focus { color: #495057; outline: none; }
+.netliva-dt-kap.dolu > .netliva-dt-temizle { display: block; }
+.netliva-dt-kap.dolu > input.form-control { padding-right: 2rem; }
+/* Bootstrap'in hata simgesi de sağda: düğme onun soluna geçer. */
+.netliva-dt-kap.dolu > input.form-control.is-invalid { padding-right: calc(1.5em + 2.25rem); }
+.netliva-dt-kap.dolu > input.is-invalid ~ .netliva-dt-temizle { right: calc(1.5em + .6rem); }
