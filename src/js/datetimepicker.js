@@ -7,6 +7,11 @@ import '../css/datetimepicker.css';
 
 (function( $ ) {
 
+	// moment Türkçe gün adını önek olarak arıyor: "Cumartesi"yi "Cuma", "Pazartesi"yi "Pazar"
+	// okuyup tarihle çelişki buluyor ve seçicinin kendi yazdığı metni bile geçersiz sayıyordu
+	// (yalnız cumartesi ve pazartesi günlerinde). Tam ad eşleşmesi en uzun adı önce dener.
+	moment.updateLocale('tr', { weekdaysParseExact: true });
+
 	// Klavyeyle yazılabilecek ek biçimler. Görünüm biçimi ("15 Mart 2025, Cumartesi") elle
 	// yazılamıyordu; kullanıcı rakamları noktalı ya da noktasız yazabilsin.
 	var EK_BICIMLER = {
